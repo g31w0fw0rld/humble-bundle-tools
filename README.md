@@ -29,6 +29,9 @@ Userscript for the Humble Store: wishlist tools plus GG.deals and PCGamingWiki b
 ### What it does
 
 **Wishlist (`/wishlist`)**
+
+> **On hold since December 2026.** Humble rebuilt its store and took the wishlist down while it rebuilds it: `/store/wishlist` now says it will be back soon, and `/wishlist` returns 404. Until it is back, the script shows a notice there instead of the toolbar, with the "Learn more" button; once the list works again we will check whether these features are still needed, since the new one may already have them. What follows is the toolbar as it worked on the old wishlist.
+
 - **Sort** by date added, name, price or discount percentage, with an **↑ / ↓ toggle** for ascending or descending. "Added" restores Humble's own original order — it is read from the index Humble puts on each row, not guessed from the current layout.
 - **Filter by platform:** Steam, Epic, GOG, Ubisoft, EA, key or DRM-free. The dropdown is **built from what is actually in your list**, so it never offers a platform that would return nothing.
 - **Only discounted:** hides everything that is not on sale. A game counts as discounted if Humble marks it on sale *or* if the original price is higher than the current one, and when the percentage badge is missing the script works the discount out from the two prices — so sorting by discount stays correct either way.
@@ -38,8 +41,8 @@ Userscript for the Humble Store: wishlist tools plus GG.deals and PCGamingWiki b
 
 **Product pages (`/store/`)**
 - Adds a **GG.deals** button (prices and deals across stores) and a **PCGamingWiki** button (fixes, technical notes, known issues), side by side in a single row at the end of the purchase column, each taking half the width.
-- **Only on PC games.** The script checks the price grid for a PC platform icon first, so console-only products are left alone — PCGamingWiki would have nothing to say about them.
-- Both search by the game's name, which is **cleaned first**: the commercial wrapping Humble adds ("Buy …", "… on Humble Store", trademark symbols) is stripped so the search sees the name and nothing else. PCGamingWiki gets a bit more work: the edition suffix comes off, and on a DLC it is sent to the base game instead — the wiki documents DLC inside the game and has no page of its own for them. Humble names it only in the sentence it shows you ("requires the base game …"), which it draws with JavaScript, so if that notice arrives after the buttons the link is rewritten when it does. Being name searches they can still miss, so **each button says so in its tooltip** — the label carries the destination, the tooltip carries the uncertainty.
+- **Only on PC games.** The script first checks the product's platform icons for a PC one — Windows, Linux or Mac, a PC-only store such as Steam, GOG or Epic, or the Humble app — so console-only products are left alone: PCGamingWiki would have nothing to say about them.
+- Both search by the game's name, which is **cleaned first**: the commercial wrapping Humble adds ("Buy …", "… on Humble Store", trademark symbols) is stripped so the search sees the name and nothing else. PCGamingWiki gets a bit more work: the edition suffix comes off, and on a DLC it is sent to the base game instead — the wiki documents DLC inside the game and has no page of its own for them. Humble names it only in the notice it shows you ("requires the base game …"), which now comes in the page's language with the base game as a link, so the script takes the name from that link whatever the language; if the notice arrives after the buttons, the link is rewritten when it does. Being name searches they can still miss, so **each button says so in its tooltip** — the label carries the destination, the tooltip carries the uncertainty.
 - The PCGamingWiki logo travels **inline as SVG**, because its favicon returns 403 to hotlinking; the GG.deals favicon loads as a normal image and, if it were ever blocked, removes itself and leaves the button working with just its label.
 - Both open in a new tab, with `rel="nofollow noopener external"`.
 
@@ -56,6 +59,9 @@ Userscript for the Humble Store: wishlist tools plus GG.deals and PCGamingWiki b
 ### Qué hace
 
 **Lista de deseos (`/wishlist`)**
+
+> **En pausa desde diciembre de 2026.** Humble rehízo su tienda y retiró la lista de deseos mientras la rehace: `/store/wishlist` dice ahora que volverá pronto, y `/wishlist` da 404. Mientras no vuelva, el script muestra ahí un aviso en lugar de la barra, con el botón "Saber más"; cuando la lista vuelva a funcionar revisaremos si estas funciones siguen haciendo falta, porque puede que la nueva ya las traiga. Lo que sigue es la barra tal como funcionaba en la lista de deseos anterior.
+
 - **Ordenar** por fecha de agregado, nombre, precio o porcentaje de descuento, con un **botón ↑ / ↓** para ascendente o descendente. "Agregado" restaura el orden original de Humble — se lee del índice que Humble pone en cada fila, no se adivina de la maquetación actual.
 - **Filtrar por plataforma:** Steam, Epic, GOG, Ubisoft, EA, clave o sin DRM. El desplegable **se arma con lo que realmente hay en tu lista**, así que nunca ofrece una plataforma que devolvería cero.
 - **Solo con descuento:** oculta todo lo que no está en oferta. Un juego cuenta como rebajado si Humble lo marca en oferta *o* si el precio original es mayor que el actual, y cuando falta el badge de porcentaje el script lo calcula a partir de los dos precios — así ordenar por descuento sigue siendo correcto en cualquier caso.
@@ -65,8 +71,8 @@ Userscript for the Humble Store: wishlist tools plus GG.deals and PCGamingWiki b
 
 **Páginas de producto (`/store/`)**
 - Añade un botón de **GG.deals** (precios y ofertas entre tiendas) y otro de **PCGamingWiki** (arreglos, notas técnicas, problemas conocidos), lado a lado en una sola fila al final de la columna de compra, a mitad de ancho cada uno.
-- **Solo en juegos de PC.** El script comprueba antes que la parrilla de precios tenga un icono de plataforma PC, así que los productos solo de consola se quedan sin botones — PCGamingWiki no tendría nada que decir de ellos.
-- Los dos buscan por el título del juego, que se **limpia antes**: el envoltorio comercial que añade Humble ("Comprar …", "… en la tienda Humble", símbolos de marca registrada) se quita para que la búsqueda vea el nombre y nada más. Aun así, al buscar por nombre pueden no acertar, así que **cada botón lo dice en su tooltip** — la etiqueta carga el destino y el tooltip la incertidumbre.
+- **Solo en juegos de PC.** El script comprueba antes que entre los iconos de plataforma de la ficha haya uno de PC —Windows, Linux o Mac, una tienda que solo existe en PC como Steam, GOG o Epic, o la app de Humble—, así que los productos solo de consola se quedan sin botones: PCGamingWiki no tendría nada que decir de ellos.
+- Los dos buscan por el título del juego, que se **limpia antes**: el envoltorio comercial que añade Humble ("Comprar …", "… en la tienda Humble", símbolos de marca registrada) se quita para que la búsqueda vea el nombre y nada más. PCGamingWiki lleva un paso más: se le quita el sufijo de edición y, en un DLC, se le manda el juego base, porque la wiki documenta los DLC dentro del juego y no tiene página propia para ellos. Humble lo nombra solo en el aviso que te muestra ("requiere el juego base …"), que ahora sale en el idioma de la página y con el juego base como enlace, así que el script toma el nombre de ese enlace sea cual sea el idioma; si el aviso llega después de los botones, el enlace se reescribe cuando aparece. Aun así, al buscar por nombre pueden no acertar, así que **cada botón lo dice en su tooltip** — la etiqueta carga el destino y el tooltip la incertidumbre.
 - El logo de PCGamingWiki viaja **como SVG en línea**, porque su favicon devuelve 403 al enlazarlo desde fuera; el favicon de GG.deals carga como imagen normal y, si alguna vez lo bloquearan, se quita solo y deja el botón funcionando con su etiqueta.
 - Los dos abren en una pestaña nueva, con `rel="nofollow noopener external"`.
 
